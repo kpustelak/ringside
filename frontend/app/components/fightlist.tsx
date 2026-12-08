@@ -1,6 +1,7 @@
 import {InputWithLabel} from "@/app/components/InputWithLabel";
 import {SelectWithLabel} from "@/app/components/SelectWithLabel";
 import {Table} from "@/app/components/Table";
+import {NavigationButton} from "@/app/components/NavigationButton";
 
 export function Fightlist() {
     return(
@@ -20,6 +21,12 @@ export function Fightlist() {
             <Table />
             <div className="flex justify-between">
                 <p className="mt-1.5 text-muted-foreground">1-6 z 128</p>
+                <div className="flex gap-x-2">
+                    <NavigationButton isActive={true} page={1} />
+                    <NavigationButton isActive={false} page={2} />
+                    <NavigationButton isActive={false} page={3} />
+                    <NavigationButton isActive={false} page={4} />
+                </div>
             </div>
         </div>
     )

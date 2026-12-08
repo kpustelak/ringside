@@ -1,6 +1,6 @@
 export function Table() {
     return (
-        <>
+        <div>
             <div className="hidden overflow-x-auto rounded-card border border-border md:block">
                 <table className="w-full min-w-[760px]">
                     <thead>
@@ -81,6 +81,6 @@ export function Table() {
                     </a>
                 </li>
             </ul>
-        </>
+        </div>
     )
 }
