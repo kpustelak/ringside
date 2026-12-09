@@ -63,9 +63,9 @@
   --text-h1: 32px;
   --text-h1--font-weight: 600;
   --text-h1--letter-spacing: -0.6px;
-  --radius-control: 8px;
+  --radius-control: 12px;
   --radius-card: 12px;
-  --spacing-control: 44px;
+  --spacing-control: 52px;
   --spacing-header: 64px;
   --container-page: 1160px;
 }

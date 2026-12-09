@@ -9,7 +9,7 @@ export function Header(){
                     <p>Walki</p>
                     <p>Zawodnicy</p>
                 </div>
-                <button className="text-secondary-foreground border border-input p-3 rounded-xl">
+                <button className="h-control rounded-control border border-input px-5 text-base font-medium text-secondary-foreground">
                     Zaloguj sie
                 </button>
             </nav>
