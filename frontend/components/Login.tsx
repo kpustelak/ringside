@@ -1,7 +1,7 @@
 import Image from 'next/image'
-import Logo from "../../public/img.png"
-import BoxingFight from "../../public/image-2646203185.jpg"
-import {InputWithLabel} from "@/app/components/InputWithLabel";
+import Logo from "../public/img.png"
+import BoxingFight from "../public/image-2646203185.jpg"
+import {InputWithLabel} from "@/components/InputWithLabel";
 
 export function Login() {
     return (

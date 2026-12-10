@@ -1,7 +1,7 @@
-import {InputWithLabel} from "@/app/components/InputWithLabel";
-import {SelectWithLabel} from "@/app/components/SelectWithLabel";
-import {Table} from "@/app/components/Table";
-import {NavigationButton} from "@/app/components/NavigationButton";
+import {InputWithLabel} from "@/components/InputWithLabel";
+import {SelectWithLabel} from "@/components/SelectWithLabel";
+import {Table} from "@/components/Table";
+import {NavigationButton} from "@/components/NavigationButton";
 
 export function Fightlist() {
     return(

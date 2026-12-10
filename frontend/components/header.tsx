@@ -1,4 +1,4 @@
-import logo from "../../public/img.png"
+import logo from "../public/img.png"
 import Image from "next/image"
 export function Header(){
     return(

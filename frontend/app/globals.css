@@ -70,6 +70,15 @@
   --container-page: 1160px;
 }
 
+@layer base {
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+}
+
 html {
   color-scheme: dark;
 }
