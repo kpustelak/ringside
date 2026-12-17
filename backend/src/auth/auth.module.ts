@@ -5,7 +5,7 @@ import {AuthenticationModule} from "@nestjs/authentication";
 import { AuthController } from './auth.controller.js';
 
 @Module({
-    imports: [UsersModule, AuthenticationModule.forRoot({session : {trustedOrigins : ['http://localhost:5173']}})],
+    imports: [UsersModule, AuthenticationModule.forRoot({session : {trustedOrigins : ['http://localhost:3000']}})],
     providers: [SessionAuth],
     controllers: [AuthController]
 })
