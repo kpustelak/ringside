@@ -5,5 +5,6 @@ import {FightsService} from "./fights.service.js";
 @Module({
     controllers: [FightsController],
     providers: [FightsService],
+    exports: [FightsService],
 })
 export class FightsModule {}

@@ -1,6 +1,7 @@
 import {ConflictException, Injectable, NotFoundException} from '@nestjs/common';
 import {PrismaService} from "../prisma/prisma.service.js";
-import {Prisma, WeightClass} from "../generated/prisma/client.js";
+import {WeightClass} from "../generated/prisma/client.js";
+import {mapPrismaError} from "../common/prisma-error.js";
 
 export type WeightClassView = Omit<WeightClass, 'limitKg'> & { limitKg: number | null };
 export type WeightClassInput = { name: string; limitKg?: number | null };
@@ -30,7 +31,9 @@ export class WeightclassesService {
         try {
             return toView(await this.db.weightClass.create({data: input}));
         } catch (e) {
-            throw this.mapError(e, input.name);
+            throw mapPrismaError(e, {
+                P2002: new ConflictException(`Weight class "${input.name}" already exists`),
+            });
         }
     }
 
@@ -38,7 +41,10 @@ export class WeightclassesService {
         try {
             return toView(await this.db.weightClass.update({where: {id}, data: input}));
         } catch (e) {
-            throw this.mapError(e, input.name, id);
+            throw mapPrismaError(e, {
+                P2002: new ConflictException(`Weight class "${input.name}" already exists`),
+                P2025: new NotFoundException(`Weight class ${id} not found`),
+            });
         }
     }
 
@@ -46,19 +52,7 @@ export class WeightclassesService {
         try {
             await this.db.weightClass.delete({where: {id}});
         } catch (e) {
-            throw this.mapError(e, undefined, id);
+            throw mapPrismaError(e, {P2025: new NotFoundException(`Weight class ${id} not found`)});
         }
-    }
-
-    private mapError(e: unknown, name?: string, id?: number): unknown {
-        if (e instanceof Prisma.PrismaClientKnownRequestError) {
-            if (e.code === 'P2002') {
-                return new ConflictException(`Weight class "${name}" already exists`);
-            }
-            if (e.code === 'P2025') {
-                return new NotFoundException(`Weight class ${id} not found`);
-            }
-        }
-        return e;
     }
 }

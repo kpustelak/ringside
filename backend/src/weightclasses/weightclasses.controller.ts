@@ -3,7 +3,7 @@ import {Public} from "@nestjs/authentication";
 import {WeightclassesService} from "./weightclasses.service.js";
 import type {WeightClassInput, WeightClassView} from "./weightclasses.service.js";
 
-@Controller('weightclasses')
+@Controller('weight-classes')
 export class WeightclassesController {
     constructor(private readonly weightclassesService: WeightclassesService) {}
 
