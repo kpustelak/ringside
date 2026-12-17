@@ -3,16 +3,12 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
-import { UserController } from './user/user.controller.js';
-import { UserService } from './user/user.service.js';
-import { BoxersController } from './boxers/boxers.controller.js';
-import { BoxersService } from './boxers/boxers.service.js';
-import { FightsController } from './fights/fights.controller.js';
-import { FightsService } from './fights/fights.service.js';
-import { RatingsController } from './ratings/ratings.controller.js';
-import { RatingsService } from './ratings/ratings.service.js';
-import { WeightclassesController } from './weightclasses/weightclasses.controller.js';
-import { WeightclassesService } from './weightclasses/weightclasses.service.js';
+import { AuthModule } from './auth/auth.module.js';
+import {UsersModule} from "./users/users.module.js";
+import { RatingsModule } from './ratings/ratings.module.js';
+import { BoxersModule } from './boxers/boxers.module.js';
+import { FightsModule } from './fights/fights.module.js';
+import { WeightclassesModule } from './weightclasses/weightclasses.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -24,8 +20,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'backend',
     }),
+    AuthModule,
+    UsersModule,
+    RatingsModule,
+    BoxersModule,
+    FightsModule,
+    WeightclassesModule,
   ],
-  controllers: [AppController, UserController, BoxersController, FightsController, RatingsController, WeightclassesController],
-  providers: [AppService, UserService, BoxersService, FightsService, RatingsService, WeightclassesService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}
