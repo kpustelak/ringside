@@ -1,0 +1,98 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum FightMethod {
+  KO
+  TKO
+  UD
+  SD
+  MD
+  DQ
+  DRAW
+  NC
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+
+  ratings Rating[]
+
+  @@map("users")
+}
+
+model WeightClass {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  limitKg Decimal? @db.Decimal(5, 2)
+
+  boxers Boxer[]
+
+  @@map("weight_classes")
+}
+
+model Boxer {
+  id            Int          @id @default(autoincrement())
+  firstName     String
+  lastName      String
+  country       String
+  birthDate     DateTime     @db.Date
+  weightClassId Int?
+  weightClass   WeightClass? @relation(fields: [weightClassId], references: [id], onDelete: SetNull)
+  createdAt     DateTime     @default(now())
+
+  redFights  Fight[] @relation("RedBoxer")
+  blueFights Fight[] @relation("BlueBoxer")
+  wonFights  Fight[] @relation("Winner")
+
+  @@map("boxers")
+}
+
+model Fight {
+  id          Int          @id @default(autoincrement())
+  redBoxerId  Int
+  redBoxer    Boxer        @relation("RedBoxer", fields: [redBoxerId], references: [id], onDelete: Cascade)
+  blueBoxerId Int
+  blueBoxer   Boxer        @relation("BlueBoxer", fields: [blueBoxerId], references: [id], onDelete: Cascade)
+  eventName   String
+  date        DateTime     @db.Date
+  rounds      Int          @db.SmallInt
+  winnerId    Int?
+  winner      Boxer?       @relation("Winner", fields: [winnerId], references: [id], onDelete: SetNull)
+  method      FightMethod?
+  createdAt   DateTime     @default(now())
+
+  ratings Rating[]
+
+  @@map("fights")
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fightId   Int
+  fight     Fight    @relation(fields: [fightId], references: [id], onDelete: Cascade)
+  value     Int      @db.SmallInt
+  comment   String?  @db.VarChar(500)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, fightId])
+  @@map("ratings")
+}
