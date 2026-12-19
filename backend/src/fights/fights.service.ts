@@ -14,8 +14,12 @@ export type FightInput = {
     redBoxerId: number;
     blueBoxerId: number;
     eventName: string;
+    city?: string | null;
+    venue?: string | null;
     date: string;
     rounds: number;
+    endRound?: number | null;
+    isTitleFight?: boolean;
     winnerId?: number | null;
     method?: FightMethod | null;
 };
@@ -29,7 +33,7 @@ export type FightListQuery = PageQuery & {
 };
 
 const boxerSummary = {
-    select: {id: true, firstName: true, lastName: true, weightClass: {select: {id: true, name: true}}},
+    select: {id: true, firstName: true, lastName: true, country: true, weightClass: {select: {id: true, name: true}}},
 } satisfies Prisma.BoxerDefaultArgs;
 
 const fightInclude = {
@@ -136,6 +140,7 @@ export class FightsService {
     private toData(input: FightInput) {
         const winnerId = input.winnerId ?? null;
         const method = input.method ?? null;
+        const endRound = input.endRound ?? null;
         if (input.redBoxerId === input.blueBoxerId) {
             throw new BadRequestException("A boxer cannot fight themselves");
         }
@@ -148,12 +153,19 @@ export class FightsService {
         if (method !== null && !Object.values(FightMethod).includes(method)) {
             throw new BadRequestException(`method must be one of ${Object.values(FightMethod).join(', ')}`);
         }
+        if (endRound !== null && (!Number.isInteger(endRound) || endRound < 1 || endRound > input.rounds)) {
+            throw new BadRequestException("endRound must be a whole number from 1 to rounds");
+        }
         return {
             redBoxerId: input.redBoxerId,
             blueBoxerId: input.blueBoxerId,
             eventName: input.eventName,
+            city: input.city ?? null,
+            venue: input.venue ?? null,
             date: parseDate(input.date, 'date'),
             rounds: input.rounds,
+            endRound,
+            isTitleFight: input.isTitleFight ?? false,
             winnerId,
             method,
         };

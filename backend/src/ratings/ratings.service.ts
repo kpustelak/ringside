@@ -13,6 +13,7 @@ export type RatingInput = { value: number; comment?: string | null };
 const ratingSelect = {
     id: true,
     userId: true,
+    user: {select: {id: true, username: true}},
     fightId: true,
     value: true,
     comment: true,

@@ -28,6 +28,7 @@ enum FightMethod {
 model User {
   id        Int      @id @default(autoincrement())
   email     String   @unique
+  username  String   @unique
   password  String
   role      Role     @default(USER)
   createdAt DateTime @default(now())
@@ -65,18 +66,22 @@ model Boxer {
 }
 
 model Fight {
-  id          Int          @id @default(autoincrement())
-  redBoxerId  Int
-  redBoxer    Boxer        @relation("RedBoxer", fields: [redBoxerId], references: [id], onDelete: Cascade)
-  blueBoxerId Int
-  blueBoxer   Boxer        @relation("BlueBoxer", fields: [blueBoxerId], references: [id], onDelete: Cascade)
-  eventName   String
-  date        DateTime     @db.Date
-  rounds      Int          @db.SmallInt
-  winnerId    Int?
-  winner      Boxer?       @relation("Winner", fields: [winnerId], references: [id], onDelete: SetNull)
-  method      FightMethod?
-  createdAt   DateTime     @default(now())
+  id           Int          @id @default(autoincrement())
+  redBoxerId   Int
+  redBoxer     Boxer        @relation("RedBoxer", fields: [redBoxerId], references: [id], onDelete: Cascade)
+  blueBoxerId  Int
+  blueBoxer    Boxer        @relation("BlueBoxer", fields: [blueBoxerId], references: [id], onDelete: Cascade)
+  eventName    String
+  city         String?
+  venue        String?
+  date         DateTime     @db.Date
+  rounds       Int          @db.SmallInt
+  endRound     Int?         @db.SmallInt
+  isTitleFight Boolean      @default(false)
+  winnerId     Int?
+  winner       Boxer?       @relation("Winner", fields: [winnerId], references: [id], onDelete: SetNull)
+  method       FightMethod?
+  createdAt    DateTime     @default(now())
 
   ratings Rating[]
 

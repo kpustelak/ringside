@@ -16,12 +16,12 @@ export class UsersService {
         return await this.db.user.findUnique({where: {email}});
     }
 
-    async create(email: string, passwordHash: string): Promise<SafeUser> {
+    async create(email: string, username: string, passwordHash: string): Promise<SafeUser> {
         try {
-            return await this.db.user.create({data: {email, password: passwordHash}, omit: {password: true}});
+            return await this.db.user.create({data: {email, username, password: passwordHash}, omit: {password: true}});
         } catch (e) {
             if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
-                throw new ConflictException("Email is already taken");
+                throw new ConflictException("Email or username is already taken");
             }
             throw e;
         }

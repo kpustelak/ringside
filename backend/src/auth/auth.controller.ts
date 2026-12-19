@@ -3,6 +3,7 @@ import {PasswordHasher, Public, SignInService} from "@nestjs/authentication";
 import {SafeUser, UsersService} from "../users/users.service.js";
 
 type Credentials = { email: string; password: string };
+type Registration = Credentials & { username: string };
 
 @Controller('auth')
 export class AuthController {
@@ -14,10 +15,14 @@ export class AuthController {
 
     @Public()
     @Post('register')
-    async register(@Body() body: Credentials): Promise<SafeUser> {
+    async register(@Body() body: Registration): Promise<SafeUser> {
         const {email, password} = this.parseCredentials(body);
+        const username = typeof body.username === 'string' ? body.username.trim() : '';
+        if (!username) {
+            throw new BadRequestException("Username is required");
+        }
         const passwordHash = await this.hasher.hash(password);
-        const user = await this.users.create(email, passwordHash);
+        const user = await this.users.create(email, username, passwordHash);
         await this.sessions.signIn(String(user.id));
         return user;
     }
