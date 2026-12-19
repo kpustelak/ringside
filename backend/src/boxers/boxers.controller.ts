@@ -1,11 +1,15 @@
-import {Body, Controller, DefaultValuePipe, Delete, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query} from '@nestjs/common';
+import {Body, Controller, DefaultValuePipe, Delete, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, UseGuards} from '@nestjs/common';
 import {Public} from "@nestjs/authentication";
 import {BoxersService} from "./boxers.service.js";
 import type {BoxerInput, BoxerProfile, BoxerView} from "./boxers.service.js";
 import type {FightView} from "../fights/fights.service.js";
 import {toPageQuery} from "../common/pagination.js";
 import type {Paginated} from "../common/pagination.js";
+import {Roles} from "../auth/roles.decorator.js";
+import {RolesGuard} from "../auth/roles.guard.js";
+import {Role} from "../generated/prisma/enums.js";
 
+@UseGuards(RolesGuard)
 @Controller('boxers')
 export class BoxersController {
     constructor(private readonly boxersService: BoxersService) {}
@@ -38,16 +42,19 @@ export class BoxersController {
     }
 
     @Post()
+    @Roles(Role.ADMIN)
     async create(@Body() body: BoxerInput): Promise<BoxerView> {
         return this.boxersService.createBoxer(body);
     }
 
     @Put(':id')
+    @Roles(Role.ADMIN)
     async replace(@Param('id', ParseIntPipe) id: number, @Body() body: BoxerInput): Promise<BoxerView> {
         return this.boxersService.replaceBoxer(id, body);
     }
 
     @Delete(':id')
+    @Roles(Role.ADMIN)
     @HttpCode(204)
     async delete(@Param('id', ParseIntPipe) id: number): Promise<void> {
         await this.boxersService.deleteBoxer(id);

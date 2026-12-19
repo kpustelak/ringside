@@ -1,10 +1,14 @@
-import {BadRequestException, Body, Controller, DefaultValuePipe, Delete, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query} from '@nestjs/common';
+import {BadRequestException, Body, Controller, DefaultValuePipe, Delete, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, UseGuards} from '@nestjs/common';
 import {Public} from "@nestjs/authentication";
 import {FIGHT_SORT_FIELDS, FightsService} from "./fights.service.js";
 import type {FightInput, FightSortField, FightView, SortOrder} from "./fights.service.js";
 import {toPageQuery} from "../common/pagination.js";
 import type {Paginated} from "../common/pagination.js";
+import {Roles} from "../auth/roles.decorator.js";
+import {RolesGuard} from "../auth/roles.guard.js";
+import {Role} from "../generated/prisma/enums.js";
 
+@UseGuards(RolesGuard)
 @Controller('fights')
 export class FightsController {
     constructor(private readonly fightsService: FightsService) {}
@@ -41,16 +45,19 @@ export class FightsController {
     }
 
     @Post()
+    @Roles(Role.ADMIN)
     async create(@Body() body: FightInput): Promise<FightView> {
         return this.fightsService.createFight(body);
     }
 
     @Put(':id')
+    @Roles(Role.ADMIN)
     async replace(@Param('id', ParseIntPipe) id: number, @Body() body: FightInput): Promise<FightView> {
         return this.fightsService.replaceFight(id, body);
     }
 
     @Delete(':id')
+    @Roles(Role.ADMIN)
     @HttpCode(204)
     async delete(@Param('id', ParseIntPipe) id: number): Promise<void> {
         await this.fightsService.deleteFight(id);
